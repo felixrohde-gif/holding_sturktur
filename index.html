@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das Uhrwerk — Vergütungs- & Strukturarchitektur</title>
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --ink: #0B1220;
+    --ink-2: #1F2937;
+    --muted: #6B7280;
+    --line: #D6D3D1;
+    --line-strong: #94A3B8;
+
+    --p1-bg: #F4F4F2;
+    --p1-stroke: #B8B8B5;
+    --p1-ink: #44403C;
+
+    --torus: #0F1E3D;
+    --torus-accent: #4F6FB8;
+    --silo-1: #C2410C;   /* Förderung — orange */
+    --silo-1-soft: #FFE7D6;
+    --silo-2: #1D4ED8;   /* The Box — blue */
+    --silo-2-soft: #DCE6FB;
+    --silo-3: #0F766E;   /* AI Safety — teal */
+    --silo-3-soft: #D2EAE6;
+    --terminal: #111827;
+    --cashflow: #D97706;
+    --data: #64748B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 24px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1840px; margin: 0 auto; }
+  svg { display: block; width: 100%; height: auto; background: var(--bg); }
+  .meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 4px 8px 16px; font-size: 12px; color: var(--muted);
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta">
+    <span>Torus · Internal Architecture · v1.0</span>
+    <span>Confidential — Founders &amp; Advisors</span>
+  </div>
+
+<svg viewBox="0 0 1800 1180" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Das Uhrwerk — Vergütungs- und Strukturarchitektur</title>
+  <desc id="desc">Zwei-Phasen-Diagramm: Phase 1 Survival &amp; Speed mit Equal Split, Phase 2 Scale &amp; Equity mit Torus Holding, drei isolierten Silos und CRM-Terminal.</desc>
+
+  <defs>
+    <!-- Arrow heads -->
+    <marker id="arrow-cash" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-data" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-evo" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0F1E3D"/>
+    </marker>
+    <marker id="arrow-equal" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/>
+    </marker>
+
+    <!-- Soft drop shadow -->
+    <filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/>
+      <feOffset dx="0" dy="2" result="o"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Subtle gradient for Torus -->
+    <linearGradient id="grad-torus" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#13284D"/>
+      <stop offset="100%" stop-color="#0A1530"/>
+    </linearGradient>
+    <linearGradient id="grad-terminal" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#1F2937"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+
+    <!-- Phase 1 monochrome pattern background -->
+    <pattern id="p1-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E7E5E4" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- ===================== HEADER ===================== -->
+  <g font-family="Inter, sans-serif">
+    <text x="60" y="58" font-size="34" font-weight="700" fill="#0B1220" letter-spacing="-0.5">Das Uhrwerk</text>
+    <text x="60" y="86" font-size="15" font-weight="500" fill="#6B7280" letter-spacing="0.02em">
+      Vergütungs- &amp; Strukturarchitektur · Evolution von Survival zu Scale
+    </text>
+
+    <!-- Right header meta -->
+    <g transform="translate(1740,52)" text-anchor="end">
+      <text font-size="11" font-weight="600" fill="#0B1220" letter-spacing="0.18em">TORUS HOLDING UG (i.G.)</text>
+      <text y="18" font-size="11" fill="#6B7280" letter-spacing="0.14em">SHAREHOLDER &amp; OPERATIONAL BLUEPRINT</text>
+      <text y="36" font-size="11" fill="#6B7280" letter-spacing="0.14em">7 CO-FOUNDER · 3 SILOS · 1 HOLDING</text>
+    </g>
+
+    <line x1="60" y1="108" x2="1740" y2="108" stroke="#E7E5E4" stroke-width="1"/>
+  </g>
+
+  <!-- ===================== PHASE BANNERS ===================== -->
+  <g font-family="Inter, sans-serif">
+    <!-- Phase 1 banner -->
+    <g transform="translate(60,130)">
+      <rect width="540" height="44" rx="6" fill="#EFEEEB" stroke="#D6D3D1"/>
+      <circle cx="22" cy="22" r="6" fill="#78716C"/>
+      <text x="40" y="20" font-size="11" font-weight="700" fill="#44403C" letter-spacing="0.22em">PHASE 1</text>
+      <text x="40" y="36" font-size="14" font-weight="600" fill="#0B1220">Survival &amp; Speed · 0 – 40k MRR</text>
+      <text x="528" y="28" text-anchor="end" font-size="11" font-weight="600" fill="#78716C" letter-spacing="0.16em">GENTLEMEN'S AGREEMENT / LoI</text>
+    </g>
+
+    <!-- Evolution arrow -->
+    <g transform="translate(610,130)">
+      <rect width="80" height="44" rx="6" fill="#FAFAF7"/>
+      <line x1="6" y1="22" x2="64" y2="22" stroke="#0F1E3D" stroke-width="2.4" marker-end="url(#arrow-evo)"/>
+      <text x="40" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#0F1E3D" letter-spacing="0.2em">EVOLUTION</text>
+    </g>
+
+    <!-- Phase 2 banner -->
+    <g transform="translate(700,130)">
+      <rect width="1040" height="44" rx="6" fill="#0F1E3D"/>
+      <circle cx="22" cy="22" r="6" fill="#F59E0B"/>
+      <text x="40" y="20" font-size="11" font-weight="700" fill="#FFFFFF" letter-spacing="0.22em">PHASE 2</text>
+      <text x="40" y="36" font-size="14" font-weight="600" fill="#FFFFFF">Scale &amp; Equity · ab 40k MRR — Holding-Struktur · Förder-Compliance · Synergie-Logik</text>
+      <text x="1028" y="28" text-anchor="end" font-size="11" font-weight="600" fill="#A5B4D2" letter-spacing="0.16em">CORPORATE LEGAL READY</text>
+    </g>
+  </g>
+
+  <!-- ===================== PHASE 1 BODY ===================== -->
+  <g transform="translate(60,200)" font-family="Inter, sans-serif">
+    <rect width="540" height="850" rx="10" fill="url(#p1-grid)" stroke="#D6D3D1"/>
+    <rect width="540" height="850" rx="10" fill="#FFFFFF" fill-opacity="0.55"/>
+
+    <!-- Section title -->
+    <text x="28" y="44" font-size="12" font-weight="700" fill="#44403C" letter-spacing="0.2em">FLAT EXECUTION LAYER</text>
+    <text x="28" y="66" font-size="13" fill="#57534E">Keine Holding · Keine Silos · Eine Mission: Time-to-Revenue</text>
+
+    <!-- 7 founders ring -->
+    <g transform="translate(270,260)">
+      <!-- center label -->
+      <circle r="74" fill="#FFFFFF" stroke="#B8B8B5" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <text text-anchor="middle" y="-8" font-size="11" font-weight="700" fill="#44403C" letter-spacing="0.18em">EQUAL SPLIT</text>
+      <text text-anchor="middle" y="14" font-size="22" font-weight="700" fill="#0B1220">1 / 7</text>
+      <text text-anchor="middle" y="34" font-size="12" fill="#57534E">≈ 14,3 % je Co-Founder</text>
+
+      <!-- founder nodes around circle r=150 -->
+      <g font-size="11" font-weight="600" fill="#1F2937">
+        <!-- helper: positions for 7 founders -->
+        <!-- angles: -90, -38.6, 12.9, 64.3, 115.7, 167.1, 218.6 -->
+        <g transform="translate(0,-150)">
+          <circle r="26" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+          <text text-anchor="middle" y="4">F1</text>
+        </g>
+        <g transform="translate(117.2,-93.7)">
+          <circle r="26" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+          <text text-anchor="middle" y="4">F2</text>
+        </g>
+        <g transform="translate(146.2,33.4)">
+          <circle r="26" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+          <text text-anchor="middle" y="4">F3</text>
+        </g>
+        <g transform="translate(65.0,135.1)">
+          <circle r="26" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+          <text text-anchor="middle" y="4">F4</text>
+        </g>
+        <g transform="translate(-65.0,135.1)">
+          <circle r="26" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+          <text text-anchor="middle" y="4">F5</text>
+        </g>
+        <g transform="translate(-146.2,33.4)">
+          <circle r="26" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+          <text text-anchor="middle" y="4">F6</text>
+        </g>
+        <g transform="translate(-117.2,-93.7)">
+          <circle r="26" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+          <text text-anchor="middle" y="4">F7</text>
+        </g>
+      </g>
+
+      <!-- arrows from each founder pointing inward (subtle) -->
+      <g stroke="#9CA3AF" stroke-width="1.2" fill="none" opacity="0.7">
+        <line x1="0" y1="-122" x2="0" y2="-78" marker-end="url(#arrow-equal)"/>
+        <line x1="95.5" y1="-76.4" x2="22.4" y2="-29.2" marker-end="url(#arrow-equal)"/>
+        <line x1="119.0" y1="27.2" x2="29.0" y2="6.6" marker-end="url(#arrow-equal)"/>
+        <line x1="52.9" y1="110.0" x2="14.1" y2="29.4" marker-end="url(#arrow-equal)"/>
+        <line x1="-52.9" y1="110.0" x2="-14.1" y2="29.4" marker-end="url(#arrow-equal)"/>
+        <line x1="-119.0" y1="27.2" x2="-29.0" y2="6.6" marker-end="url(#arrow-equal)"/>
+        <line x1="-95.5" y1="-76.4" x2="-22.4" y2="-29.2" marker-end="url(#arrow-equal)"/>
+      </g>
+    </g>
+
+    <!-- Cashflow callout -->
+    <g transform="translate(28,500)">
+      <rect width="484" height="92" rx="8" fill="#FFFFFF" stroke="#D6D3D1"/>
+      <text x="20" y="28" font-size="11" font-weight="700" fill="#78716C" letter-spacing="0.2em">CASHFLOW</text>
+      <text x="20" y="56" font-size="14" font-weight="600" fill="#0B1220">100 % Equal Split</text>
+      <text x="20" y="78" font-size="12" fill="#57534E">Profit nach Kosten → flach durch 7 Köpfe · 14,3 % je Founder · monatlich</text>
+    </g>
+
+    <!-- Goal callout -->
+    <g transform="translate(28,612)">
+      <rect width="484" height="92" rx="8" fill="#FFFFFF" stroke="#D6D3D1"/>
+      <text x="20" y="28" font-size="11" font-weight="700" fill="#78716C" letter-spacing="0.2em">ZIELBILD PHASE 1</text>
+      <text x="20" y="56" font-size="14" font-weight="600" fill="#0B1220">3 k € Netto-Grundversorgung pro Founder</text>
+      <text x="20" y="78" font-size="12" fill="#57534E">Speed schlägt Struktur · Reinvestition in MRR-Wachstum bis 40 k Schwelle</text>
+    </g>
+
+    <!-- Legal box -->
+    <g transform="translate(28,724)">
+      <rect width="484" height="98" rx="8" fill="#F4F4F2" stroke="#B8B8B5" stroke-dasharray="4 3"/>
+      <text x="20" y="28" font-size="11" font-weight="700" fill="#78716C" letter-spacing="0.2em">RECHTSRAHMEN</text>
+      <text x="20" y="54" font-size="13" font-weight="600" fill="#1F2937">Letter of Intent · Gentlemen's Agreement</text>
+      <text x="20" y="74" font-size="12" fill="#57534E">Schriftlich fixierte Equal-Split-Logik · Pre-Holding · Migration in Phase 2</text>
+      <text x="20" y="92" font-size="11" fill="#78716C" font-style="italic">Trigger: 40 k MRR (3 Monate rollierend) ⇒ Überführung in Holding-Struktur</text>
+    </g>
+  </g>
+
+  <!-- ===================== PHASE 2 BODY ===================== -->
+  <g transform="translate(700,200)" font-family="Inter, sans-serif">
+    <rect width="1040" height="850" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+
+    <!-- Section title -->
+    <text x="28" y="44" font-size="12" font-weight="700" fill="#0F1E3D" letter-spacing="0.2em">AMBIDEXTRIE — STEUERN OBEN · AUSFÜHREN UNTEN</text>
+    <text x="28" y="66" font-size="13" fill="#475569">Drei juristisch isolierte Silos · ein Dachverbund · ein Single Source of Truth</text>
+
+    <!-- Layer labels (left rail) -->
+    <g font-size="10" font-weight="700" letter-spacing="0.22em" fill="#94A3B8">
+      <text transform="translate(46,154) rotate(-90)" text-anchor="middle">MANAGEMENT</text>
+      <text transform="translate(46,440) rotate(-90)" text-anchor="middle">EXECUTION</text>
+      <text transform="translate(46,720) rotate(-90)" text-anchor="middle">DATA · TRUTH</text>
+    </g>
+
+    <!-- ===== TOP LAYER: TORUS HOLDING ===== -->
+    <g transform="translate(280,100)">
+      <rect width="500" height="130" rx="12" fill="url(#grad-torus)" filter="url(#shadow-soft)"/>
+      <!-- crown indicator -->
+      <rect x="0" y="0" width="500" height="6" rx="3" fill="#F59E0B"/>
+      <text x="28" y="40" font-size="11" font-weight="700" fill="#A5B4D2" letter-spacing="0.22em">DACHGESELLSCHAFT</text>
+      <text x="28" y="68" font-size="22" font-weight="700" fill="#FFFFFF">Torus Holding</text>
+      <text x="28" y="92" font-size="13" fill="#C7D2E8">Management · Synergien · Shared Infrastructure</text>
+      <g transform="translate(28,104)">
+        <rect width="120" height="20" rx="4" fill="#1F3461"/>
+        <text x="60" y="14" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">Owner: Felix</text>
+      </g>
+      <g transform="translate(156,104)">
+        <rect width="120" height="20" rx="4" fill="#1F3461"/>
+        <text x="60" y="14" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">Owner: Sattar</text>
+      </g>
+      <text x="472" y="40" text-anchor="end" font-size="11" font-weight="700" fill="#F59E0B" letter-spacing="0.18em">⅓ TOPF</text>
+      <text x="472" y="60" text-anchor="end" font-size="11" fill="#C7D2E8">aus jedem Silo</text>
+    </g>
+
+    <!-- ===== MIDDLE LAYER: 3 SILOS ===== -->
+    <!-- Silo 1: Förderung -->
+    <g transform="translate(80,290)">
+      <rect width="280" height="240" rx="12" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6" filter="url(#shadow-soft)"/>
+      <rect x="0" y="0" width="280" height="40" rx="12" fill="#C2410C"/>
+      <rect x="0" y="28" width="280" height="12" fill="#C2410C"/>
+      <text x="20" y="26" font-size="11" font-weight="700" fill="#FFE7D6" letter-spacing="0.2em">SILO 01 · FÖRDERUNG</text>
+      <text x="20" y="74" font-size="20" font-weight="700" fill="#0B1220">Akuna / Inteli</text>
+      <text x="20" y="96" font-size="12" fill="#57534E">Public Funding · Compliance-zonierte GmbH</text>
+
+      <!-- Owner pill -->
+      <g transform="translate(20,114)">
+        <rect width="120" height="22" rx="11" fill="#FFE7D6" stroke="#C2410C"/>
+        <text x="60" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#7C2D12">Owner · Burak</text>
+      </g>
+
+      <!-- Profit Split -->
+      <g transform="translate(20,156)">
+        <text font-size="10" font-weight="700" fill="#78716C" letter-spacing="0.18em">PROFIT SPLIT</text>
+        <!-- bar -->
+        <g transform="translate(0,12)">
+          <rect width="240" height="20" rx="4" fill="#F4F4F2"/>
+          <rect width="160" height="20" rx="4" fill="#C2410C"/>
+          <text x="80" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">⅔ stays</text>
+          <text x="200" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#7C2D12">⅓ up</text>
+        </g>
+        <text y="58" font-size="11" fill="#57534E">Hard Ownership · Re-Invest in Förder-Pipeline</text>
+      </g>
+    </g>
+
+    <!-- Silo 2: The Box -->
+    <g transform="translate(380,290)">
+      <rect width="280" height="240" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6" filter="url(#shadow-soft)"/>
+      <rect x="0" y="0" width="280" height="40" rx="12" fill="#1D4ED8"/>
+      <rect x="0" y="28" width="280" height="12" fill="#1D4ED8"/>
+      <text x="20" y="26" font-size="11" font-weight="700" fill="#DCE6FB" letter-spacing="0.2em">SILO 02 · THE BOX</text>
+      <text x="20" y="74" font-size="20" font-weight="700" fill="#0B1220">Work Zero</text>
+      <text x="20" y="96" font-size="12" fill="#475569">Productized Service · Operative Cash-Cow</text>
+
+      <g transform="translate(20,114)">
+        <rect width="160" height="22" rx="11" fill="#DCE6FB" stroke="#1D4ED8"/>
+        <text x="80" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Owner · Support-Team</text>
+      </g>
+
+      <g transform="translate(20,156)">
+        <text font-size="10" font-weight="700" fill="#64748B" letter-spacing="0.18em">PROFIT SPLIT</text>
+        <g transform="translate(0,12)">
+          <rect width="240" height="20" rx="4" fill="#F1F5F9"/>
+          <rect width="160" height="20" rx="4" fill="#1D4ED8"/>
+          <text x="80" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">⅔ stays</text>
+          <text x="200" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">⅓ up</text>
+        </g>
+        <text y="58" font-size="11" fill="#475569">Hard Ownership · Re-Invest in Delivery &amp; Ops</text>
+      </g>
+    </g>
+
+    <!-- Silo 3: AI Safety -->
+    <g transform="translate(680,290)">
+      <rect width="280" height="240" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6" filter="url(#shadow-soft)"/>
+      <rect x="0" y="0" width="280" height="40" rx="12" fill="#0F766E"/>
+      <rect x="0" y="28" width="280" height="12" fill="#0F766E"/>
+      <text x="20" y="26" font-size="11" font-weight="700" fill="#D2EAE6" letter-spacing="0.2em">SILO 03 · AI SAFETY</text>
+      <text x="20" y="74" font-size="20" font-weight="700" fill="#0B1220">Craton</text>
+      <text x="20" y="96" font-size="12" fill="#475569">Research · Productized AI Safety Offering</text>
+
+      <g transform="translate(20,114)">
+        <rect width="120" height="22" rx="11" fill="#D2EAE6" stroke="#0F766E"/>
+        <text x="60" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#134E4A">Owner · Hugo</text>
+      </g>
+
+      <g transform="translate(20,156)">
+        <text font-size="10" font-weight="700" fill="#64748B" letter-spacing="0.18em">PROFIT SPLIT</text>
+        <g transform="translate(0,12)">
+          <rect width="240" height="20" rx="4" fill="#F1F5F9"/>
+          <rect width="160" height="20" rx="4" fill="#0F766E"/>
+          <text x="80" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">⅔ stays</text>
+          <text x="200" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#134E4A">⅓ up</text>
+        </g>
+        <text y="58" font-size="11" fill="#475569">Hard Ownership · Re-Invest in Research &amp; IP</text>
+      </g>
+    </g>
+
+    <!-- Compliance band (subtle vertical separators between silos) -->
+    <g stroke="#E2E8F0" stroke-dasharray="2 4">
+      <line x1="370" y1="280" x2="370" y2="540"/>
+      <line x1="670" y1="280" x2="670" y2="540"/>
+    </g>
+
+    <!-- Compliance note -->
+    <g transform="translate(80,548)">
+      <rect width="880" height="32" rx="6" fill="#FFFBEB" stroke="#FCD34D"/>
+      <circle cx="20" cy="16" r="4" fill="#D97706"/>
+      <text x="36" y="20" font-size="11" font-weight="600" fill="#7C2D12">
+        Juristische Isolation: Jedes Silo ist eine eigene operative GmbH/UG — Förderfähigkeit Akuna/Inteli bleibt unangreifbar.
+      </text>
+      <text x="864" y="20" text-anchor="end" font-size="10" font-weight="700" fill="#92400E" letter-spacing="0.18em">FÖRDER-COMPLIANCE</text>
+    </g>
+
+    <!-- ===== BOTTOM LAYER: CRM TERMINAL ===== -->
+    <g transform="translate(80,620)">
+      <rect width="880" height="180" rx="12" fill="url(#grad-terminal)" filter="url(#shadow-soft)"/>
+      <text x="28" y="36" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="0.22em">SINGLE SOURCE OF TRUTH</text>
+      <text x="28" y="68" font-size="22" font-weight="700" fill="#FFFFFF">The Terminal</text>
+      <text x="28" y="90" font-size="13" fill="#CBD5E1">CRM (HubSpot · Pipedrive) — Tracking · Attribution · Pipeline-Hygiene</text>
+
+      <!-- Tag chips -->
+      <g transform="translate(28,108)" font-size="11" font-weight="600">
+        <g transform="translate(0,0)">
+          <rect width="110" height="22" rx="11" fill="#1E293B" stroke="#334155"/>
+          <text x="55" y="15" text-anchor="middle" fill="#E2E8F0">Lead Tracking</text>
+        </g>
+        <g transform="translate(120,0)">
+          <rect width="120" height="22" rx="11" fill="#1E293B" stroke="#334155"/>
+          <text x="60" y="15" text-anchor="middle" fill="#E2E8F0">Source Attribution</text>
+        </g>
+        <g transform="translate(250,0)">
+          <rect width="130" height="22" rx="11" fill="#1E293B" stroke="#334155"/>
+          <text x="65" y="15" text-anchor="middle" fill="#E2E8F0">Silo-Tagging (1/2/3)</text>
+        </g>
+        <g transform="translate(390,0)">
+          <rect width="110" height="22" rx="11" fill="#1E293B" stroke="#334155"/>
+          <text x="55" y="15" text-anchor="middle" fill="#E2E8F0">Revenue Split</text>
+        </g>
+        <g transform="translate(510,0)">
+          <rect width="130" height="22" rx="11" fill="#1E293B" stroke="#334155"/>
+          <text x="65" y="15" text-anchor="middle" fill="#E2E8F0">Audit Trail · GoBD</text>
+        </g>
+      </g>
+
+      <text x="852" y="36" text-anchor="end" font-size="11" font-weight="700" fill="#F59E0B" letter-spacing="0.18em">RULE</text>
+      <text x="852" y="58" text-anchor="end" font-size="13" font-weight="600" fill="#FFFFFF">Nichts passiert ohne CRM.</text>
+      <text x="852" y="78" text-anchor="end" font-size="11" fill="#94A3B8">No deal · No invoice · No split.</text>
+    </g>
+
+    <!-- ===== CASHFLOW ARROWS: Silo → Torus (1/3 up) ===== -->
+    <g fill="none" stroke="#D97706" stroke-width="2.4">
+      <!-- Silo 1 → Torus -->
+      <path d="M 220,290 C 220,260 360,260 420,230" marker-end="url(#arrow-cash)"/>
+      <!-- Silo 2 → Torus -->
+      <path d="M 520,290 L 520,230" marker-end="url(#arrow-cash)"/>
+      <!-- Silo 3 → Torus -->
+      <path d="M 820,290 C 820,260 680,260 620,230" marker-end="url(#arrow-cash)"/>
+    </g>
+    <!-- Labels for ⅓ up arrows -->
+    <g font-size="11" font-weight="700" fill="#B45309">
+      <text x="290" y="262" text-anchor="middle">⅓ Profit</text>
+      <text x="540" y="262" text-anchor="middle">⅓ Profit</text>
+      <text x="750" y="262" text-anchor="middle">⅓ Profit</text>
+    </g>
+
+    <!-- ===== DATA FLOWS: CRM → Silos ===== -->
+    <g fill="none" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4">
+      <path d="M 220,620 L 220,530" marker-end="url(#arrow-data)"/>
+      <path d="M 520,620 L 520,530" marker-end="url(#arrow-data)"/>
+      <path d="M 820,620 L 820,530" marker-end="url(#arrow-data)"/>
+    </g>
+    <g font-size="10" font-weight="600" fill="#64748B" letter-spacing="0.14em">
+      <text x="232" y="588">DATA</text>
+      <text x="532" y="588">DATA</text>
+      <text x="832" y="588">DATA</text>
+    </g>
+
+    <!-- "Topf" annotation -->
+    <g transform="translate(820,160)">
+      <rect width="160" height="56" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+      <text x="80" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#9A3412" letter-spacing="0.18em">DER TORUS-TOPF</text>
+      <text x="80" y="40" text-anchor="middle" font-size="11" fill="#7C2D12">finanziert Holding-Team</text>
+      <text x="80" y="52" text-anchor="middle" font-size="11" fill="#7C2D12">&amp; Shared Infrastructure</text>
+    </g>
+    <!-- connector to torus -->
+    <path d="M 820,188 C 800,180 790,180 780,180" stroke="#FDBA74" stroke-width="1.2" fill="none" stroke-dasharray="2 3"/>
+  </g>
+
+  <!-- ===================== LEGEND / FOOTER ===================== -->
+  <g transform="translate(60,1080)" font-family="Inter, sans-serif">
+    <line x1="0" y1="-8" x2="1680" y2="-8" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text font-size="11" font-weight="700" fill="#0B1220" letter-spacing="0.2em">LEGENDE</text>
+
+    <g transform="translate(110,-10)" font-size="11" fill="#475569">
+      <!-- Cashflow -->
+      <g transform="translate(0,0)">
+        <line x1="0" y1="8" x2="34" y2="8" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrow-cash)"/>
+        <text x="44" y="12" font-weight="600" fill="#0B1220">Cashflow (⅓ Profit)</text>
+      </g>
+      <!-- Data -->
+      <g transform="translate(220,0)">
+        <line x1="0" y1="8" x2="34" y2="8" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-data)"/>
+        <text x="44" y="12" font-weight="600" fill="#0B1220">Datenfluss (CRM → Silo)</text>
+      </g>
+      <!-- Stays -->
+      <g transform="translate(440,0)">
+        <rect width="20" height="14" y="0" rx="3" fill="#0F1E3D"/>
+        <text x="30" y="12" font-weight="600" fill="#0B1220">⅔ verbleibt im Silo (Hard Ownership)</text>
+      </g>
+      <!-- Compliance -->
+      <g transform="translate(720,0)">
+        <rect width="20" height="14" y="0" rx="3" fill="#FCD34D" stroke="#D97706"/>
+        <text x="30" y="12" font-weight="600" fill="#0B1220">Förder-Compliance / juristische Isolation</text>
+      </g>
+      <!-- Trigger -->
+      <g transform="translate(1020,0)">
+        <circle cx="10" cy="8" r="6" fill="#F59E0B"/>
+        <text x="24" y="12" font-weight="600" fill="#0B1220">Trigger: 40 k MRR (3 Monate rollierend)</text>
+      </g>
+    </g>
+
+    <text x="1680" y="2" text-anchor="end" font-size="10" fill="#94A3B8" letter-spacing="0.16em">© 2026 TORUS · INTERNAL · DESIGN: INFORMATION ARCHITECTURE BLUEPRINT</text>
+  </g>
+
+</svg>
+</div>
+</body>
+</html>
